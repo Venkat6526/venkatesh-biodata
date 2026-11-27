@@ -193,45 +193,12 @@ body{
   .gallery{gap:16px}
 }
 
-/* ── Print / Save as PDF ── */
+/* ── Printing / Save as PDF is turned off ── */
 @media print{
-  @page{size:A4;margin:8mm}
-  :root:root:root{
-    --maroon:#7a1426; --saffron:#c9580f; --gold:#b07d22; --gold-2:#cf9f43; --gold-l:#f3dc97;
-    --bg:#fff; --sheet:#fffaf0; --field:#fdf3e1; --ink:#36170f; --muted:#86604a; --line:#ead5a8; --shadow:transparent;
-    color-scheme:light;
-  }
   html,body{background:#fff!important}
-  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .toran,.lb{display:none!important}
-  .wrapper{padding:0}
-  .sheet{margin:0;max-width:none;box-shadow:none;padding:36px 34px 26px;
-    display:flex;flex-direction:column;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  .js .reveal{opacity:1!important;transform:none!important}
-  .medallion{width:96px;height:96px;margin-bottom:8px}
-  .medallion svg{animation:none}
-  .medallion .om{inset:27px;font-size:24px}
-  .inv{font-size:21px}.inv.kn{font-size:18px}.inv-sub{font-size:13px}
-  .divider{margin:14px auto 6px}
-  .title span{font-size:42px}
-  .profile{margin-top:22px;padding:22px 26px;gap:28px}
-  .arch{width:160px}
-  .name{font-size:60px}
-  .sec{margin-top:24px}
-  .sec-h{margin-bottom:10px}
-  .fields{gap:8px}
-  .f{padding:6px 14px}
-  .f dt{font-size:10px}
-  .f dd{font-size:14px;line-height:1.4}
-  .f dd small{font-size:12px}
-  /* page 2 starts with career; gallery moves to its own last page */
-  .sec-career{break-before:page;margin-top:0}
-  .sec-gallery{order:1;break-before:page;margin-top:0}
-  .foot{order:2}
-  .gallery{gap:18px}
-  .profile,.sec-h,.f,.ph,.cta,.foot{break-inside:avoid}
-  .sec-h{break-after:avoid}
-  .ph:hover,.ph:hover img{transform:none}
+  body{min-height:0!important;margin:0;padding:0}
+  body>*{display:none!important}
+  body::before{content:"Printing is disabled for this biodata.";display:block;padding-top:120mm;text-align:center;font:16px 'Poppins',sans-serif;color:#555}
 }
 </style>
 </head>
@@ -453,9 +420,6 @@ body{
       entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
     document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-    window.addEventListener('beforeprint', function(){
-      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-    });
   }
 
   // Photo viewer
